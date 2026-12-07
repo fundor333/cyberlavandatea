@@ -35,12 +35,18 @@ hugo mod init github.com/you/your-site      # if you don't have a module yet
 # hugo.toml
 [module]
   [[module.imports]]
-    path = "github.com/fundor333/cyberlavandatea"
+    path = "github.com/fundor333/cyberlavandatea/v2"
 ```
 
 ```bash
-hugo mod get -u github.com/fundor333/cyberlavandatea
+hugo mod get -u github.com/fundor333/cyberlavandatea/v2
 ```
+
+> **Upgrading from v1.x:** from v2.0.0 the module path ends in `/v2`
+> (Go semantic import versioning). Replace
+> `github.com/fundor333/cyberlavandatea` with
+> `github.com/fundor333/cyberlavandatea/v2` in `[[module.imports]]`, then run
+> `hugo mod get -u github.com/fundor333/cyberlavandatea/v2 && hugo mod tidy`.
 
 ### As a Git submodule
 
