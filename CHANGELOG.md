@@ -3,6 +3,12 @@
 All notable changes to this theme are documented here.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.0.1] - 2026-12-07
+
+### Hotfix
+
+- Use /v2 module path so the theme resolves as a Hugo Module
+
 ## [2.0.0] - 2026-12-07
 
 ### Added
