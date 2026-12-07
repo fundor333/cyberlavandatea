@@ -3,13 +3,13 @@
 All notable changes to this theme are documented here.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
-## [1.5.0] - 2026-12-07
+## [1.6.0] - 2026-12-07
 
 ### Added
 
 - Add Dart Sass installation and update compatibility for Hugo >= 0.156.0
 
-## [1.5.0] - 2026-12-07
+## [1.5.0] - 2026-11-15
 
 ### Hotfix
 
