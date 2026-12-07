@@ -10,7 +10,9 @@
 /* SITE */
 
   Last update: {{ now.Format "2006/01/02" }}
-  Language: {{ range $i, $s := site.Sites }}{{ if $i }}, {{ end }}{{ or $s.Language.LanguageName $s.Language.Lang }}{{ end }}
+{{- /* Hugo >= 0.156.0 removed .Site.Sites (use hugo.Sites); >= 0.158.0 deprecates Language.LanguageName (use Language.Label) */}}
+{{- $sites := slice }}{{ if ge hugo.Version "0.156.0" }}{{ $sites = hugo.Sites }}{{ else }}{{ $sites = site.Sites }}{{ end }}
+  Language: {{ range $i, $s := $sites }}{{ if $i }}, {{ end }}{{ if ge hugo.Version "0.158.0" }}{{ or $s.Language.Label $s.Language.Lang }}{{ else }}{{ or $s.Language.LanguageName $s.Language.Lang }}{{ end }}{{ end }}
   Doctype: HTML5
   Standards: HTML5, CSS3, Open Graph, Schema.org, Microformats2
   Components: Hugo, Tailwind CSS, Lunr, CyberLavandaTea

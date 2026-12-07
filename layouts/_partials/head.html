@@ -63,7 +63,7 @@
   entrypoint → css.TailwindCSS. The theme rules live in assets/scss/;
   assets/css/main.css only holds @import "tailwindcss" + @source. --- */}}
   {{ $entry := resources.Get "css/main.css" }}
-  {{ $sass := resources.Get "scss/main.scss" | css.Sass (dict "outputStyle" "expanded") }}
+  {{ $sass := resources.Get "scss/main.scss" | css.Sass (dict "transpiler" "dartsass" "outputStyle" "expanded") }}
   {{ with slice $entry $sass | resources.Concat "css/main.bundle.css" }}
   {{ $opts := dict "minify" hugo.IsProduction "inlineImports" true }}
   {{ with . | css.TailwindCSS $opts }}

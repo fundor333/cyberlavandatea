@@ -16,6 +16,7 @@ A **dark-only Hugo theme** for dev / code blogs.
 |---|---|
 | Hugo | **≥ 0.146** *extended* (new template system: `_partials/`, `_shortcodes/`, `_markup/`) |
 | Node | for `@tailwindcss/cli`, used by `css.TailwindCSS` |
+| Dart Sass | the `sass` binary on `PATH`, used by `css.Sass` (the SCSS uses `@use`, which LibSass does not support) |
 
 ```bash
 # in your site root
