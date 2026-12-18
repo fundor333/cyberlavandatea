@@ -42,11 +42,11 @@
 
   {{/* --- Fonts (Google Fonts + optional signature face) --- */}}
   {{ with site.Params.fonts }}
-  {{ if or .display .body }}
+  {{ if or .display .body .mono }}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?{{ with .display }}family={{ . }}&{{ end }}{{ with .body }}family={{ . }}&{{ end }}display=swap">
+    href="https://fonts.googleapis.com/css2?{{ with .display }}family={{ . }}&{{ end }}{{ with .body }}family={{ . }}&{{ end }}{{ with .mono }}family={{ . }}&{{ end }}display=swap">
   {{ end }}
   {{ with .signature }}
   <style>
@@ -79,7 +79,7 @@
 
   {{/* --- Favicons (from config) --- */}}
   {{ partial "favicons.html" . }}
-  <meta name="theme-color" content="{{ site.Params.themeColor | default " #14151a" }}">
+  <meta name="theme-color" content="{{ site.Params.themeColor | default "#0a0612" }}">
   <meta name="color-scheme" content="dark">
 
   {{/* --- Font Awesome (content-type icons) --- */}}

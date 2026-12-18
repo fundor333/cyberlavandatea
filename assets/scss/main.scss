@@ -5,8 +5,8 @@
 //
 // The Tailwind entrypoint itself (@import "tailwindcss", @source, safelist)
 // lives in assets/css/main.css; this file only holds the theme rules, split
-// by concern. Dark-only. 6 semantic roles + one green + one blue. No other
-// hue in the chrome; surfaces and borders are mixes of Content/Primary over
+// by concern. Dark-only, cybercore. 6 semantic roles + one magenta + one cyan.
+// No other hue in the chrome; surfaces and borders are mixes of Content/Primary over
 // Background.
 // ===========================================================================
 
@@ -17,4 +17,5 @@
 @use "syntax";              // 7.   syntax highlighting (Chroma)
 @use "pride";               // 8.   LGBTQ+ corner (pride.codes)
 @use "webmentions";         // 9.   webmentions + Mastodon comments
+@use "cybercore";           // 9b.  cybercore FX (grid, scanlines, glitch)
 @use "reduced-motion";      // 10.  reduced motion

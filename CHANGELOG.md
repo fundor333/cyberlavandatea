@@ -3,6 +3,12 @@
 All notable changes to this theme are documented here.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Changed
+
+- Cybercore restyle: neon magenta/cyan palette on a violet-black void, Orbitron / Chakra Petch / Share Tech Mono fonts (new optional `params.fonts.mono`), notched corners, neon gradient rules, sticky translucent navbar, terminal-style headings with blinking cursors, hex avatar, and a new `_cybercore.scss` FX layer (grid background, CRT scanlines, vignette, h1 glitch) — all disabled under reduced motion, forced colors and print
+
 ## [2.0.1] - 2026-12-07
 
 ### Hotfix
