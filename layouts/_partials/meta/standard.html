@@ -1,6 +1,6 @@
 {{- $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) -}}
 {{- $desc := "" -}}
-{{- with .Params.description }}{{ $desc = trim . "\n " }}
+{{- with .Description }}{{ $desc = trim . "\n " }}
 {{- else }}{{ with .Summary }}{{ $desc = trim (. | plainify) "\n " }}{{ else }}{{ $desc = site.Params.description }}{{ end }}{{ end -}}
 {{- $img := "" -}}
 {{- with .Params.image }}{{ $img = . | absURL }}
