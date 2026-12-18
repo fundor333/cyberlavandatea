@@ -35,18 +35,20 @@ hugo mod init github.com/you/your-site      # if you don't have a module yet
 # hugo.toml
 [module]
   [[module.imports]]
-    path = "github.com/fundor333/cyberlavandatea/v2"
+    path = "github.com/fundor333/cyberlavandatea/v3"
 ```
 
 ```bash
-hugo mod get -u github.com/fundor333/cyberlavandatea/v2
+hugo mod get -u github.com/fundor333/cyberlavandatea/v3
 ```
 
-> **Upgrading from v1.x:** from v2.0.0 the module path ends in `/v2`
+> **Upgrading from v1.x or v2.x:** from v3.0.1 the module path ends in `/v3`
 > (Go semantic import versioning). Replace
-> `github.com/fundor333/cyberlavandatea` with
-> `github.com/fundor333/cyberlavandatea/v2` in `[[module.imports]]`, then run
-> `hugo mod get -u github.com/fundor333/cyberlavandatea/v2 && hugo mod tidy`.
+> `github.com/fundor333/cyberlavandatea` (or `.../v2`) with
+> `github.com/fundor333/cyberlavandatea/v3` in `[[module.imports]]`, then run
+> `hugo mod get -u github.com/fundor333/cyberlavandatea/v3 && hugo mod tidy`.
+> The v3.0.0 tag still declared the `/v2` path and can't be fetched as `/v3`:
+> use v3.0.1 or later.
 
 ### As a Git submodule
 
