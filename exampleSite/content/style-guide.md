@@ -9,7 +9,8 @@ toc = true
 This page exists to be looked at, not read — every element CyberLavandaTea
 styles, rendered once, in order, so a change to `_tokens.scss` or
 `_components.scss` shows up here first. It also proves the small stuff
-still works: footnotes,[^1] for instance.
+still works: footnotes,[^1] for instance. The cybercore atmosphere (neon
+grid, scanlines, glitch) is described at the [bottom of the page](#cybercore-effects).
 
 # This is a heading level one
 
@@ -114,26 +115,42 @@ func buildIndex(posts []Post) (string, error) {
 
 ## Color & type reference
 
-<style>.style-guide-swatch{display:inline-block;width:0.85em;height:0.85em;border-radius:3px;vertical-align:-0.05em;margin-right:.5em;border:1px solid var(--color-border);}</style>
+<style>.style-guide-swatch{display:inline-block;width:0.85em;height:0.85em;border-radius:0;vertical-align:-0.05em;margin-right:.5em;border:1px solid var(--color-border);}</style>
 
-The same six roles, read directly from `assets/scss/_tokens.scss`:
+The same six roles, read live from `assets/scss/_tokens.scss` (each swatch
+is painted with its own `--color-*` token, so it follows any override):
 
 | Role | | Hex |
 |---|---|---|
-| Primary | <span class="style-guide-swatch" style="background:#5FD88F"></span> | `#5FD88F` |
-| Content | <span class="style-guide-swatch" style="background:#E6E6EC"></span> | `#E6E6EC` |
-| Background | <span class="style-guide-swatch" style="background:#14151A"></span> | `#14151A` |
-| Link | <span class="style-guide-swatch" style="background:#4D9FFF"></span> | `#4D9FFF` |
-| Visited | <span class="style-guide-swatch" style="background:#7EA88E"></span> | `#7EA88E` |
-| Inactive | <span class="style-guide-swatch" style="background:#8B8F9A"></span> | `#8B8F9A` |
+| Primary | <span class="style-guide-swatch" style="background:var(--color-primary)"></span> | `#C084FF` lavender |
+| Content | <span class="style-guide-swatch" style="background:var(--color-content)"></span> | `#ECE8FF` |
+| Background | <span class="style-guide-swatch" style="background:var(--color-background)"></span> | `#0A0612` violet-black |
+| Link | <span class="style-guide-swatch" style="background:var(--color-link)"></span> | `#00F0FF` cyan |
+| Visited | <span class="style-guide-swatch" style="background:var(--color-visited)"></span> | `#8FA8E8` periwinkle |
+| Inactive | <span class="style-guide-swatch" style="background:var(--color-inactive)"></span> | `#8E87AD` |
 
 And the typefaces that carry it:
 
 | Role | Typeface |
 |---|---|
-| Display | Audiowide — h1, h2 |
-| Body | Rajdhani — body text, h3 |
-| Mono | JetBrains Mono (stack) — code, list markers, h4 |
+| Display | Orbitron — h1, h2 (uppercase) |
+| Body | Chakra Petch — body text, h3, post titles |
+| Mono | Share Tech Mono — nav, meta, tags, buttons, code, list markers, h4 |
 | Signature | Sig Font, cursive fallback |
+
+## Cybercore effects
+
+The atmosphere lives in its own file, `assets/scss/_cybercore.scss`:
+
+- a neon grid behind the page, with a lavender glow from the top and a
+  cyan one from the bottom;
+- CRT scanlines and a vignette over everything, which never catch clicks;
+- a chromatic glitch on page titles, once on load and again on hover;
+- a blinking `_` cursor on the list headings, which read like shell prompts;
+- notched corners on code blocks, quotes, the TOC, tags and buttons.
+
+All of it switches off under `prefers-reduced-motion`, forced colors and
+print. Remove `@use "cybercore";` from `main.scss` for a flat version of the
+same palette.
 
 [^1]: Goldmark's footnote extension, rendered automatically below — and yes, it's an `<ol>`, so it gets the same zero-padded markers as every other numbered list on this page.
