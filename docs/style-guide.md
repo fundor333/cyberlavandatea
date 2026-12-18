@@ -7,25 +7,32 @@ single source of truth for the values below is
 [`assets/scss/_tokens.scss`](../assets/scss/_tokens.scss); this guide explains
 *why* those values are what they are.
 
+The aesthetic is **cybercore**: a violet-black void, a neon grid, lavender and
+cyan light, CRT scanlines, terminal prompts and hard, notched corners. It
+should feel like a late-night terminal session, not a sci-fi movie poster —
+the effects are atmospheric and never get between the reader and the text.
+
 ## 1. Principles
 
 - **Dark-only, by design.** There is no light-mode toggle and none is
   planned. `assets/js/theme.js` locks `class="dark"` before first paint, and
   `color-scheme: dark` is set on `:root` so native form controls, scrollbars
   and the browser UI stay dark too.
-- **Minimal hue count.** The chrome uses exactly two hues — one accent
-  (green) and one signal color (blue) — plus neutrals. Every other visible
-  color (surfaces, borders, hover states) is *derived* from those two plus
-  the neutrals, not a new hue introduced ad hoc. This is what keeps the
-  theme from accumulating an arbitrary palette over time.
+- **Two neons, nothing else.** The chrome uses exactly two hues — one accent
+  (lavender) and one signal color (cyan) — plus a periwinkle for visited links
+  and violet-tinted neutrals. Every other visible color (surfaces, borders,
+  glows, gradients) is *derived* from those tokens with `color-mix()`, never
+  a new literal.
+- **Atmosphere is a separate layer.** Grid, horizon glow, scanlines,
+  vignette and glitch live in `assets/scss/_cybercore.scss`. They are
+  `pointer-events: none`, built from tokens, and switched off under
+  `prefers-reduced-motion`, `forced-colors` and print. Deleting that one
+  `@use` gives back a clean, flat version of the same theme.
 - **Plain CSS first.** The full layout is written in plain CSS
   (`assets/scss/_components.scss`); Tailwind utilities are a convenience for
-  site authors writing their own content/shortcodes, not a rendering
-  dependency. A site with no Tailwind build step still renders correctly.
-- **Tokens, not literals.** Every rule in the theme reads color from a
-  `--color-*` custom property (or a `color-mix()` built from one). No
-  component hardcodes a hex value — that is what makes the palette
-  swappable from a single file.
+  site authors, not a rendering dependency.
+- **Tokens, not literals.** Every rule reads color from a `--color-*` custom
+  property (or a `color-mix()` built from one).
 
 ## 2. Color system
 
@@ -33,174 +40,132 @@ single source of truth for the values below is
 
 | Role | Token | Hex | Used for |
 |---|---|---|---|
-| Primary | `--color-primary` | `#5FD88F` | accent/brand, `:hover`/`:focus`, active nav item, focus ring, `blockquote` left border, keywords in code |
-| Content | `--color-content` | `#E6E6EC` | body text, headings, `strong`, code text |
-| Background | `--color-background` | `#14151A` | `body`, navbar, footer |
-| Link | `--color-link` | `#4D9FFF` | unvisited links, strings in code, added-diff lines |
-| Visited | `--color-visited` | `#7EA88E` | `a:visited` |
-| Inactive | `--color-inactive` | `#8B8F9A` | meta text, dates, placeholders, code comments, disabled state |
+| Primary | `--color-primary` | `#C084FF` | lavender — accent/brand, `:hover`/`:focus`, active nav, focus ring, prompts (`>`), list markers, keywords in code |
+| Content | `--color-content` | `#ECE8FF` | body text, headings, `strong` |
+| Background | `--color-background` | `#0A0612` | `body`, navbar, footer — violet-black void |
+| Link | `--color-link` | `#00F0FF` | cyan — unvisited links, inline code, tags, strings in code, added-diff lines |
+| Visited | `--color-visited` | `#8FA8E8` | periwinkle — `a:visited`, the signature line |
+| Inactive | `--color-inactive` | `#8E87AD` | meta text, dates, placeholders, code comments |
 
-Primary and Link are deliberately far apart on the hue wheel (green vs.
-blue) so the two accent meanings — "this is the brand/interactive color"
-vs. "this is a link/string" — stay visually distinct even to a reader
-skimming quickly or with partial color-vision deficiency. Nothing else in
-the chrome introduces a third hue.
+Lavender and cyan sit opposite each other on the hue wheel, so "this is
+interactive/brand" and "this is a link/string" never blur together. The
+neon-line gradient (`--neon-line`, lavender → periwinkle → cyan) is the only
+place all three meet, and it is used purely as a divider.
 
 ### 2.2 Derived surfaces
 
-Surfaces and borders are not separate colors — they are the neutrals of the
-system, computed as Content mixed into Background at a fixed opacity. This
-guarantees that as `--color-content` or `--color-background` are retuned,
-every surface and border stays in proportion automatically.
+Surfaces and borders are Content mixed into Background at a fixed opacity,
+so they stay in proportion if either token is retuned.
 
 | Token | Hex | Formula | Used for |
 |---|---|---|---|
-| `--color-surface` | `#25262B` | Content @ 8% over Background | `code`, `pre`, `.toc`, `blockquote`, `tr:nth-child(even)` |
-| `--color-surface-2` | `#2D2E33` | Content @ 12% over Background | surface hover state |
-| `--color-border` | `#313237` | Content @ 14% over Background | `hr`, dividers, component borders |
+| `--color-surface` | `#1C1825` | Content @ 8% over Background | `code`, `pre`, `.toc`, `blockquote`, `tr:nth-child(even)` |
+| `--color-surface-2` | `#25212E` | Content @ 12% over Background | surface hover state |
+| `--color-border` | `#2A2633` | Content @ 14% over Background | dividers, component borders |
 
 ### 2.3 Syntax (Chroma) tints
 
-Code highlighting stays inside the same two-hue system, plus one dedicated
-error color used only inside `<pre>`:
-
 | Token | Hex | Derived from | Used for |
 |---|---|---|---|
-| `--color-code-fn` | `#A8C9FF` | light tint of Link | function/class names |
-| `--color-code-num` | `#8FE0AF` | light tint of Primary | numbers, constants |
-| `--color-code-err` | `#FF6F6F` | standalone | errors, removed-diff lines |
+| `--color-code-fn` | `#9FF8FF` | light tint of Link | function/class names |
+| `--color-code-num` | `#E0C8FF` | light tint of Primary | numbers, constants |
+| `--color-code-err` | `#FF4D6D` | standalone | errors, removed-diff lines |
 
-### 2.4 Why green leads, and why not violet
+Keywords additionally get a faint lavender glow.
 
-The theme shipped its first version with a violet/lavender primary. It was
-replaced because, at the lightness needed for AA/AAA contrast on a near-black
-background, the violet read as pastel and washed out rather than deliberate.
-Green and blue — the two hues that replaced it — were tried in both
-directions (green-as-accent/blue-as-link, and the reverse) with everything
-else held constant. Green measures the higher contrast of the two against
-`--color-background` (~10:1, AAA) and so carries the *Primary* role — the
-one used for interactive state, focus rings and buttons, where the extra
-contrast matters most. Blue, comfortably AA at ~6.7:1, carries *Link*. Both
-stay far enough apart on the hue wheel that "this is the brand/interactive
-color" and "this is a link/string" remain distinct even to a reader
-skimming quickly or with partial color-vision deficiency — the problem the
-old violet/lavender pairing had, since primary and visited sat too close in
-hue to tell apart at a glance.
+### 2.4 Glow
+
+Neon is suggested with `text-shadow` / `drop-shadow`, never with colored
+box-shadows on large areas. Two tokens cover it: `--glow-primary` and
+`--glow-link` (a tight 6px halo plus a soft 18px bloom). Glow is reserved for
+*state* — hover, active nav item, prompts, icons — so a resting page stays
+readable.
 
 ### 2.5 Contrast
 
-Every text pairing used by the theme clears WCAG AA (4.5:1) for normal
-text, and most clear AAA (7:1):
+Every text pairing clears WCAG AA (4.5:1) for normal text:
 
 | Pairing | Ratio | Level |
 |---|---|---|
-| Content on Background | ~14.7:1 | AAA |
-| Content on Surface | ~12.2:1 | AAA |
-| Primary on Background | ~10.2:1 | AAA |
-| Link on Background | ~6.7:1 | AA (large-text AAA) |
-| Inactive on Background | ~5.6:1 | AA |
+| Content on Background | ~16.8:1 | AAA |
+| Link on Background | ~14.2:1 | AAA |
+| Visited on Background | ~8.5:1 | AAA |
+| Primary on Background | ~7.6:1 | AAA |
+| Background on Primary (buttons, selection) | ~7.6:1 | AAA |
+| Inactive on Background | ~5.9:1 | AA |
+| Primary / Inactive on Surface | ~6.6 / 5.2:1 | AA |
 
-`::selection` and `:focus-visible` both use `color-mix()` against Primary
-rather than a fixed alpha color, so they track any future retune of the
-token automatically.
+Scanlines darken the page by a few percent at most; ratios above are
+measured without them.
 
 ## 3. Typography
 
 | Role | Token | Stack | Used for |
 |---|---|---|---|
-| Display | `--font-display` | `"Audiowide", ui-sans-serif, system-ui, sans-serif` | headings, nav, buttons, post titles, brand |
-| Body | `--font-sans` | `"Rajdhani", ui-sans-serif, system-ui, sans-serif` | body copy |
-| Signature | `--font-signature` | `"Sig Font", "Ocean Trace", "Segoe Script", ui-rounded, cursive` | the "written by a human" line |
-| Mono | `--font-mono` | `ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace` | inline code, code blocks |
+| Display | `--font-display` | `"Orbitron", "Audiowide", …` | `h1`/`h2` (uppercase), author name |
+| Body | `--font-sans` | `"Chakra Petch", "Rajdhani", …` | body copy, `h3`, post titles in lists |
+| Mono | `--font-mono` | `"Share Tech Mono", ui-monospace, …` | nav, meta/dates, tags, buttons, TOC label, prompts, code |
+| Signature | `--font-signature` | `"Sig Font", "Ocean Trace", …, cursive` | the "written by a human" line |
 
-Audiowide is a squared, geometric display face used sparingly — headings,
-nav labels, buttons — to keep its character from overwhelming a page of
-running text. Rajdhani, the body face, is a narrower grotesque that stays
-comfortable at the theme's base size (1.0625rem / 17px, 1.65 line-height)
-across long-form posts.
+Orbitron is wide and loud, so it is used only for the two top heading levels.
+Chakra Petch — a squared, slightly technical grotesque — carries running
+text at 1.0625rem / 1.65. Share Tech Mono is the "terminal" voice for every
+piece of UI furniture.
 
-Type scale (base 1.0625rem):
-
-| Element | Size | Notes |
-|---|---|---|
-| `h1` | 2rem | `letter-spacing: -0.015em` |
-| `h2` | 1.5rem | |
-| `h3` | 1.25rem | |
-| body | 1.0625rem | line-height 1.65 |
-| inline code | 0.85em | |
-| `pre` | 0.9rem | line-height 1.7 |
-
-Both display and body fonts are loaded from Google Fonts by default
-(`params.fonts`); a site can self-host instead. The signature font has no
-bundled face — set `params.fonts.signature` to a font-file URL, or ship
-your own `@font-face` via `custom-head`.
+All three are loaded from Google Fonts by default via `params.fonts.display`,
+`.body` and `.mono`; a site can self-host instead. The previous faces
+(Audiowide, Rajdhani) remain in the stacks as fallbacks.
 
 ## 4. Layout & spacing
 
-- **Content width**: `.wrapper` caps at `46rem` (~736px), centered — tuned
-  for prose line length, not a generic grid.
-- **Radius**: one shared radius token, `--radius-panel: 0.75rem`, used on
-  every panel-like surface (`pre`, `.toc`, back-to-top button, `.toot`).
-  Small inline elements (`code`, tags) use a tighter 4px so they read as
-  "part of the text," not as their own panel.
-- **Borders**: 1px, always `--color-border`, never a shadow — the theme has
-  no drop shadows; depth comes from surface-opacity steps, not elevation.
+- **Content width**: `.wrapper` caps at `46rem`, centered.
+- **Corners**: no border-radius. Panels (`pre`, `blockquote`, `.toc`,
+  `.toot`) are cut with `--clip-notch` (12px diagonal on the top-right and
+  bottom-left corners); small elements (tags, buttons, back-to-top) with
+  `--clip-notch-sm` (6px). The author avatar is a hexagon.
+- **Rules**: the navbar, footer and `hr` use the neon gradient; separators
+  between list items and article sections are dashed.
 - **Rhythm**: prose (`.e-content`) uses a flat `margin-top: 1.1rem` on every
-  direct child rather than per-element margins, so vertical rhythm stays
-  consistent regardless of which elements a post happens to use.
+  direct child.
 
 ## 5. Components
 
-- **Navbar** (`.navbar`): display font at 13px, uppercase-adjacent letter
-  spacing (`0.03em`). Active/hover nav items switch to Primary. Collapses to
-  a centered, checkbox-driven hamburger menu below 640px — no JS required
-  for the toggle.
-- **Post list / post item**: title in the display font at normal weight
-  (the face itself carries enough presence at display sizes); meta
-  (date, icon) in Inactive.
-- **Buttons** (`.btn`): filled Primary background, Background-colored text
-  (Primary is light enough at its current lightness for this to stay AA);
-  hover lightens Primary toward white via `color-mix()`.
-- **Code**: inline code and `pre` both sit on Surface with a Border edge;
-  `pre` additionally gets `--radius-panel`. Chroma classes map to the
-  syntax tints in §2.3.
-- **Blockquote**: Surface background, a 4px Primary left border, Inactive
-  text — reads as "aside," not body copy.
-- **TOC, `.toot`, comments, the "Reference this post" box**: same
-  Surface/Border/`--radius-panel` panel treatment as code blocks, so all
-  "boxed" content in a post looks like one family of components. `.cite`
-  (the "Reference this post" `<details>`) reuses `.toc` itself rather than
-  duplicating the panel rules, so it opens/closes the same way as the TOC
-  and the series list.
-- **Tags, social icons, footer links**: Inactive by default, Primary on
-  hover — the same interactive-state pattern used everywhere else, so
-  hover behavior is predictable across the whole theme rather than
-  component-specific.
-- **Lists**: markers read as tech/CLI furniture rather than book-style
-  bullets/numerals — a disclosure triangle (`▸`) for `ul`, zero-padded
-  indices (`01`, `02`, …) for `ol` — both set in the mono face and Primary.
-- **Footnotes**: Goldmark's footnote extension renders the note list as a
-  plain `<ol>`, so it already picks up the zero-padded, mono, Primary
-  `::marker` from the list styling above. The inline reference (`<sup><a
-  class="footnote-ref">`) is styled to match — same font, weight and color,
-  and zero-padded via a CSS counter — so "¹" in running text and "01" in the
-  note list read as one system instead of a plain browser-default number.
+- **Navbar**: sticky, translucent with backdrop blur, neon gradient bottom
+  edge. Items are mono uppercase; the active one is `[bracketed]` in
+  Primary with a glow. Collapses to a checkbox-driven menu below 640px.
+- **List headings** (`.post-list-heading`, `.post-year`): shell prompts —
+  `> RECENT POSTS_` in cyan mono, with a blinking lavender cursor.
+- **Post items**: on hover, a lavender left bar and a fading lavender wash.
+- **Headings in prose**: `h1` has a permanent chromatic-aberration shadow
+  and glitches once on load and on hover; `h2` is prefixed with `> ` and
+  underlined by a lavender→cyan segment; `h3` is neon Primary; `h4` is a
+  `// ` mono label.
+- **Code**: inline code is cyan on a cyan-tinted chip; `pre` sits on Surface
+  with a cyan left edge and a notched corner.
+- **Blockquote**: notched panel, lavender left edge, lavender wash fading
+  right.
+- **Tables**: header row in mono uppercase Primary.
+- **Tags**: cyan mono chips (`#tag`), filled lavender on hover.
+- **Buttons** (`.btn`): filled Primary, mono uppercase, notched; hover swaps
+  to cyan.
+- **Lists**: `▸` and zero-padded `01` markers in mono Primary; footnote refs
+  match.
 
 ## 6. Motion
 
-- One easing token, `--ease-standard: cubic-bezier(0.4, 0, 0.2, 1)`, used
-  everywhere something transitions (links, back-to-top, heading anchors).
-- Durations are short and utilitarian — 120–150ms — because these are state
-  changes (hover, focus, visibility), not featured animation.
-- `assets/scss/_reduced-motion.scss` disables/shortens these under
-  `prefers-reduced-motion: reduce`.
+- `--ease-standard: cubic-bezier(0.4, 0, 0.2, 1)` for every state transition
+  (120–150ms).
+- Ambient motion is limited to three effects: the cursor blink on list
+  headings, a rare scanline flicker, and the one-shot `h1` glitch.
+- Under `prefers-reduced-motion: reduce` all three are removed outright and
+  every transition is shortened to near-zero
+  (`assets/scss/_reduced-motion.scss`, `assets/scss/_cybercore.scss`).
 
 ## 7. Customizing the palette
 
-To retheme a site without forking the theme, override the `@theme` custom
-properties from a site-level stylesheet loaded after the theme's (see
-`custom-head` in the README), or fork `assets/scss/_tokens.scss` directly if
-vendoring the theme as a Git submodule. Keep the same discipline this guide
-describes: pick at most one accent hue and one signal hue, derive every
-surface/border from Content-over-Background opacity rather than adding new
-literals, and re-check the contrast pairings in §2.5 after any change.
+Override the `@theme` custom properties from a site-level stylesheet loaded
+after the theme's (see `custom-head` in the README), or fork
+`assets/scss/_tokens.scss`. Keep one accent hue and one signal hue, derive
+surfaces from Content-over-Background, and re-check the pairings in §2.5. To
+drop the atmosphere but keep the palette, remove `@use "cybercore";` from
+`assets/scss/main.scss`, or override `--notch: 0` to square off every corner.

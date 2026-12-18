@@ -4,33 +4,33 @@
 //    file; libsass passes the unknown at-rule through untouched.
 // ---------------------------------------------------------------------------
 @theme {
-  /* --- the 6 roles --- */
-  --color-primary: #5fd88f;      /* green — accent/brand, hover, focus, keyword   */
-  --color-content: #e6e6ec;      /* body text, headings, strong, code text        */
-  --color-background: #14151a;   /* body, navbar, footer                          */
-  --color-link: #4d9fff;         /* blue   — unvisited links, strings             */
-  --color-visited: #7ea88e;      /* sage   — visited links                        */
-  --color-inactive: #8b8f9a;     /* meta, dates, borders, placeholders, comments  */
+  /* --- the 6 roles (cybercore: neon lavender + neon cyan on void) --- */
+  --color-primary: #c084ff;      /* lavender — accent/brand, hover, focus, keyword */
+  --color-content: #ece8ff;      /* body text, headings, strong, code text        */
+  --color-background: #0a0612;   /* body, navbar, footer — violet-black void      */
+  --color-link: #00f0ff;         /* cyan   — unvisited links, strings             */
+  --color-visited: #8fa8e8;      /* periwinkle — visited links                    */
+  --color-inactive: #8e87ad;     /* meta, dates, borders, placeholders, comments  */
 
   /* --- derived surfaces (Content over Background, opaque) --- */
-  --color-surface: #25262b;      /* Content @ 8%  — code/pre/toc/blockquote/tr    */
-  --color-border: #313237;       /* Content @ 14% — hr, separators, borders       */
-  --color-surface-2: #2d2e33;    /* Content @ 12% — surface hover                 */
+  --color-surface: #1c1825;      /* Content @ 8%  — code/pre/toc/blockquote/tr    */
+  --color-border: #2a2633;       /* Content @ 14% — hr, separators, borders       */
+  --color-surface-2: #25212e;    /* Content @ 12% — surface hover                 */
 
-  /* --- syntax tints (stay within green/blue) --- */
-  --color-code-fn: #a8c9ff;      /* functions/classes — light tint of Links       */
-  --color-code-num: #8fe0af;     /* numbers/constants — light tint of Primary     */
-  --color-code-err: #ff6f6f;     /* errors/removed diff — the only extra, pre only*/
+  /* --- syntax tints (stay within lavender/cyan) --- */
+  --color-code-fn: #9ff8ff;      /* functions/classes — light tint of Link        */
+  --color-code-num: #e0c8ff;     /* numbers/constants — light tint of Primary     */
+  --color-code-err: #ff4d6d;     /* errors/removed diff — the only extra, pre only*/
 
   /* --- type --- */
-  --font-display: "Audiowide", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Orbitron", "Audiowide", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Chakra Petch", "Rajdhani", ui-sans-serif, system-ui, sans-serif;
   --font-signature: "Sig Font", "Ocean Trace", "Segoe Script", ui-rounded, cursive;
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  --font-mono: "Share Tech Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
 
   /* --- misc --- */
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --radius-panel: 0.75rem;
+  --radius-panel: 0;
 }
 
 // ---------------------------------------------------------------------------
@@ -45,6 +45,15 @@
   --c-inactive: var(--color-inactive);
   --c-surface: var(--color-surface);
   --c-border: var(--color-border);
+
+  /* cybercore FX */
+  --notch: 12px;                 /* size of the clipped corner on panels/buttons */
+  --clip-notch: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, var(--notch) 100%, 0 calc(100% - var(--notch)));
+  --notch-sm: calc(var(--notch) / 2);
+  --clip-notch-sm: polygon(0 0, calc(100% - var(--notch-sm)) 0, 100% var(--notch-sm), 100% 100%, var(--notch-sm) 100%, 0 calc(100% - var(--notch-sm)));
+  --glow-primary: 0 0 6px color-mix(in srgb, var(--color-primary) 70%, transparent), 0 0 18px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  --glow-link: 0 0 6px color-mix(in srgb, var(--color-link) 70%, transparent), 0 0 18px color-mix(in srgb, var(--color-link) 35%, transparent);
+  --neon-line: linear-gradient(90deg, var(--color-primary), var(--color-visited) 50%, var(--color-link));
   color-scheme: dark;
 }
 

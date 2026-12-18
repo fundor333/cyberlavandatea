@@ -1,15 +1,15 @@
 // ---------------------------------------------------------------------------
-// 7. Syntax highlighting (Chroma) — green + blue + 2 tints (+ 1 error)
+// 7. Syntax highlighting (Chroma) — lavender + cyan + 2 tints (+ 1 error)
 // ---------------------------------------------------------------------------
 .highlight { margin: 1.4rem 0; }
 
 .chroma {
-  background: var(--color-surface); color: var(--color-content); border-radius: var(--radius-panel);
+  background: var(--color-surface); color: var(--color-content); border-radius: 0;
 
   .ln, .lnt { color: color-mix(in srgb, var(--color-inactive) 70%, transparent); }
   .c, .ch, .cm, .c1, .cs { color: var(--color-inactive); font-style: italic; }
   .cp, .cpf { color: var(--color-inactive); }
-  .k, .kd, .kn, .kp, .kr, .kt, .o, .ow { color: var(--color-primary); }
+  .k, .kd, .kn, .kp, .kr, .kt, .o, .ow { color: var(--color-primary); text-shadow: 0 0 6px color-mix(in srgb, var(--color-primary) 40%, transparent); }
   .s, .sa, .sb, .sc, .dl, .sd, .s2,
   .se, .sh, .si, .sx, .sr, .s1, .ss { color: var(--color-link); }
   .nf, .fm, .nc, .nn, .na, .nt { color: var(--color-code-fn); }

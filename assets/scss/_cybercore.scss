@@ -1,0 +1,94 @@
+// ---------------------------------------------------------------------------
+// 9b. Cybercore FX — the atmosphere layer: neon grid + horizon glow behind
+//     the page, CRT scanlines + vignette over it, chromatic glitch on h1 and
+//     a blinking terminal cursor. Pure decoration: every effect is
+//     pointer-events:none, built from the palette tokens, and switched off
+//     under prefers-reduced-motion / forced-colors / print.
+// ---------------------------------------------------------------------------
+
+body {
+  background-color: var(--color-background);
+  background-image:
+    /* horizon glow: lavender from the top, cyan from the bottom */
+    radial-gradient(ellipse 80% 45% at 50% -10%, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% 110%, color-mix(in srgb, var(--color-link) 12%, transparent), transparent 70%),
+    /* the grid */
+    linear-gradient(color-mix(in srgb, var(--color-link) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-link) 6%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  background-attachment: fixed;
+}
+
+/* CRT scanlines + vignette, above everything, never interactive. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+}
+body::before {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    color-mix(in srgb, black 22%, transparent) 2px,
+    color-mix(in srgb, black 22%, transparent) 3px
+  );
+  mix-blend-mode: multiply;
+  animation: cc-flicker 6s steps(1) infinite;
+}
+body::after {
+  background: radial-gradient(ellipse at center, transparent 60%, color-mix(in srgb, black 55%, transparent) 100%);
+}
+
+/* Page titles glitch once on load and again on hover. */
+#content h1 {
+  animation: cc-glitch 900ms steps(1) 1 both;
+
+  &:hover { animation: cc-glitch 600ms steps(1) 1; }
+}
+
+/* Images in posts get a thin neon frame. */
+.e-content img:not(.emoji):not([width="88"]) {
+  border: 1px solid color-mix(in srgb, var(--color-link) 35%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--color-link) 18%, transparent);
+}
+
+@keyframes cc-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes cc-flicker {
+  0%, 96%, 100% { opacity: 1; }
+  97% { opacity: 0.6; }
+  98% { opacity: 1; }
+  99% { opacity: 0.8; }
+}
+
+@keyframes cc-glitch {
+  0%   { text-shadow: -2px 0 var(--color-primary), 2px 0 var(--color-link); transform: none; }
+  10%  { text-shadow: -5px 0 var(--color-primary), 5px 0 var(--color-link); transform: translateX(2px) skewX(-6deg); clip-path: inset(10% 0 55% 0); }
+  20%  { text-shadow: 4px 0 var(--color-primary), -4px 0 var(--color-link); transform: translateX(-3px); clip-path: inset(60% 0 8% 0); }
+  30%  { text-shadow: -3px 0 var(--color-primary), 3px 0 var(--color-link); transform: none; clip-path: inset(30% 0 35% 0); }
+  40%  { text-shadow: 6px 0 var(--color-primary), -6px 0 var(--color-link); transform: translateX(1px) skewX(4deg); clip-path: none; }
+  55%  { text-shadow: -2px 0 var(--color-primary), 2px 0 var(--color-link); transform: none; }
+  100% {
+    text-shadow:
+      -2px 0 color-mix(in srgb, var(--color-primary) 75%, transparent),
+       2px 0 color-mix(in srgb, var(--color-link) 75%, transparent);
+    transform: none; clip-path: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, #content h1,
+  .post-year::after, .post-list-heading::after { animation: none !important; }
+}
+
+@media (forced-colors: active), print {
+  body { background-image: none; }
+  body::before, body::after { display: none; }
+}

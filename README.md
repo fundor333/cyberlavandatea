@@ -1,7 +1,7 @@
 # CyberLavandaTea
 
-A **dark-only Hugo theme** for dev / code blogs.
-**Tailwind CSS v4**, a **6-role palette** (one blue, one green), an
+A **dark-only, cybercore Hugo theme** for dev / code blogs.
+**Tailwind CSS v4**, a **6-role neon palette** (one lavender, one cyan), an
 **IndieWeb / POSSE** stack, multiple feeds, client-side search.
 
 - Dark only, by design — there is no light toggle. `assets/js/theme.js` locks
@@ -140,28 +140,35 @@ hugo server -s exampleSite --themesDir ../..
 
 ## Palette
 
-Defined once in [`assets/css/main.css`](assets/css/main.css) inside the Tailwind
+Defined once in [`assets/scss/_tokens.scss`](assets/scss/_tokens.scss) inside the Tailwind
 `@theme` block, so it is available as utilities (`text-content`, `bg-surface`,
 `border-border`, …) **and** as `--color-*` for the partials.
 
 | Role | Tailwind token | Hex | Use |
 |---|---|---|---|
-| Primary *(green)* | `--color-primary` | `#5FD88F` | accent, `:hover`/`:focus`, active nav, focus ring, `blockquote` border, keyword |
-| Content | `--color-content` | `#E6E6EC` | body text, headings, `strong`, code text |
-| Links *(blue)* | `--color-link` | `#4D9FFF` | unvisited links, strings, added diff |
-| Visited | `--color-visited` | `#7EA88E` | `a:visited` |
-| Background | `--color-background` | `#14151A` | `body`, navbar, footer |
-| Inactive | `--color-inactive` | `#8B8F9A` | meta, dates, borders, placeholders, comments |
-| *(derived)* Surface | `--color-surface` | `#25262B` | `code`/`pre`/`.toc`/`blockquote`/`tr:nth-child(even)` |
-| *(derived)* Border | `--color-border` | `#313237` | `hr`, separators, borders |
+| Primary *(lavender)* | `--color-primary` | `#C084FF` | accent, `:hover`/`:focus`, active nav, focus ring, `blockquote` border, keyword |
+| Content | `--color-content` | `#ECE8FF` | body text, headings, `strong`, code text |
+| Links *(cyan)* | `--color-link` | `#00F0FF` | unvisited links, strings, added diff |
+| Visited *(periwinkle)* | `--color-visited` | `#8FA8E8` | `a:visited` |
+| Background | `--color-background` | `#0A0612` | `body`, navbar, footer |
+| Inactive | `--color-inactive` | `#8E87AD` | meta, dates, borders, placeholders, comments |
+| *(derived)* Surface | `--color-surface` | `#1C1825` | `code`/`pre`/`.toc`/`blockquote`/`tr:nth-child(even)` |
+| *(derived)* Border | `--color-border` | `#2A2633` | `hr`, separators, borders |
 
-Chroma syntax highlighting stays within green + blue plus two tints
-(`--color-code-fn` `#A8C9FF`, `--color-code-num` `#8FE0AF`) plus one optional red
-for errors (`--color-code-err` `#FF6F6F`), inside `<pre>` only.
+Chroma syntax highlighting stays within lavender + cyan plus two tints
+(`--color-code-fn` `#9FF8FF`, `--color-code-num` `#E0C8FF`) plus one optional red
+for errors (`--color-code-err` `#FF4D6D`), inside `<pre>` only.
+
+**Cybercore FX** live in [`assets/scss/_cybercore.scss`](assets/scss/_cybercore.scss):
+a neon grid with a lavender/cyan horizon glow behind the page, CRT scanlines and
+a vignette over it, a chromatic-aberration glitch on page titles, blinking
+terminal cursors on list headings, and notched (clipped) corners on panels,
+tags and buttons. All of it is decorative (`pointer-events: none`) and is
+disabled under `prefers-reduced-motion`, `forced-colors` and print.
 
 Fonts are loaded from Google Fonts in `_partials/head.html` from `params.fonts`
-(`display` = Audiowide, `body` = Rajdhani; optional `signature` font-file URL for
-the "written by a human" line). A site can self-host them instead.
+(`display` = Orbitron, `body` = Chakra Petch, `mono` = Share Tech Mono; optional
+`signature` font-file URL for the "written by a human" line). A site can self-host them instead.
 
 ## Runtime dependencies
 
@@ -200,7 +207,7 @@ free CDN, or `disable`), **KaTeX** (only when `math` is set), **Google Fonts**
 | Content-type icons ("category") with Font Awesome (Kit or free CDN), `params.postIcons` override | `_partials/fontawesome.html`, `_partials/type-icon.html`, `_partials/postCard.html` |
 | **LGBTQ+ corner** (pride.codes, top-right), opt-in `params.prideCorner` (default `false`) | `_partials/pride-corner.html` |
 | Small-web extras: **88×31** badges (folder + JSON, shuffled), **webring** (`webring.html`: icon / prev-next / web component), **"reference this post"** box (configurable preferred name / pronouns / "learn more" link + copy-URL), a collapsible panel styled like the TOC/series menu, "written by a human", **backlinks** (`findRE`), **related** ("See Also") | `_partials/88x31.html`, `_partials/webring.html`, `_partials/cite.html`, `_partials/inbound-links.html`, `_partials/comments.html`, `footer.html` |
-| Palette / theming: 6 roles + surfaces derived by opacity, Chroma within green/blue | `assets/css/main.css` |
+| Palette / theming: 6 roles + surfaces derived by opacity, Chroma within lavender/cyan | `assets/css/main.css` |
 
 KaTeX (conditional, `_partials/helpers/katex.html`) and Google Analytics
 (`hugo.IsProduction` + `site.GoogleAnalytics`) are wired up too.
@@ -226,7 +233,7 @@ KaTeX (conditional, `_partials/helpers/katex.html`) and Google Analytics
   cite = true                       # bool, or a [params.cite] table (below)
   badges88x31 = true
   additionalScripts = []            # extra JS assets, bundled + minified
-  themeColor = "#14151a"
+  themeColor = "#0a0612"
   feedUUID = ""                     # urn:uuid for the Atom feed
   images = ["/img/og.png"]          # fallback og:image
   prideCorner = false               # pride.codes corner top-right (opt-in)
@@ -258,8 +265,9 @@ KaTeX (conditional, `_partials/helpers/katex.html`) and Google Analytics
     series   = "fa-solid fa-layer-group"
 
   [params.fonts]
-    display = "Audiowide"
-    body = "Rajdhani:wght@400;500;600;700"
+    display = "Orbitron:wght@500;700;800"
+    body = "Chakra Petch:wght@400;500;600;700"
+    mono = "Share Tech Mono"
     signature = ""                   # optional font-file URL for .written-by-human
 
   [params.cite]                     # "Reference this post" box

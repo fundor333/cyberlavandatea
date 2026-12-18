@@ -4,7 +4,7 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scrollbar-color: var(--color-inactive) var(--color-background);
+    scrollbar-color: var(--color-primary) var(--color-background);
     overflow-x: hidden;
   }
 
@@ -25,21 +25,30 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     color: var(--color-content);
-    line-height: 1.2;
+    line-height: 1.25;
     margin: 1.6em 0 0.5em;
-    letter-spacing: -0.01em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
   /* Each level gets its own voice, not just a smaller size:
-     h1/h2 in the display face, h3 drops to the body face in bold Primary,
-     h4 becomes a mono uppercase label — like a section tag in a config file. */
-  h1 { font-size: 2.25rem; letter-spacing: -0.02em; line-height: 1.15; }
-  h2 { font-size: 1.55rem; }
+     h1/h2 in the (wide, uppercase) display face with a chromatic-aberration
+     shadow, h3 drops to the body face in bold neon Primary, h4 becomes a
+     mono uppercase label — like a section tag in a config file. */
+  h1 {
+    font-size: 2rem; font-weight: 800; letter-spacing: 0.06em; line-height: 1.2;
+    text-shadow:
+      -2px 0 color-mix(in srgb, var(--color-primary) 75%, transparent),
+       2px 0 color-mix(in srgb, var(--color-link) 75%, transparent);
+  }
+  h2 { font-size: 1.35rem; font-weight: 700; }
   h3 {
     font-family: var(--font-sans);
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     font-weight: 700;
-    letter-spacing: 0;
+    letter-spacing: 0.02em;
+    text-transform: none;
     color: var(--color-primary);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--color-primary) 45%, transparent);
   }
   h4 {
     font-family: var(--font-mono);
@@ -64,35 +73,42 @@
     &:hover, &:focus, &:active {
       color: var(--color-primary);
       text-decoration-color: var(--color-primary);
+      text-shadow: var(--glow-primary);
     }
     &:focus-visible {
       outline: 2px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
       outline-offset: 2px;
-      border-radius: 2px;
+      border-radius: 0;
     }
   }
 
   strong, b { color: var(--color-content); font-weight: 700; }
 
-  hr { border: 0; border-top: 1px solid var(--color-border); margin: 2rem 0; }
+  hr {
+    border: 0; height: 1px; margin: 2.5rem 0;
+    background: var(--neon-line);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--color-primary) 45%, transparent);
+  }
 
   blockquote {
     margin: 1.4rem 0;
     padding: 0.75rem 1.25rem;
-    border-left: 4px solid var(--color-primary);
-    background: var(--color-surface);
-    color: var(--color-inactive);
-    border-radius: 0 8px 8px 0;
+    border-left: 3px solid var(--color-primary);
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 60%),
+      var(--color-surface);
+    color: color-mix(in srgb, var(--color-content) 75%, var(--color-inactive));
+    clip-path: var(--clip-notch);
   }
 
   :not(pre) > code {
     font-family: var(--font-mono);
     font-size: 0.85em;
     padding: 1px 6px;
-    color: var(--color-content);
-    background: var(--color-surface);
-    border: 1px solid color-mix(in srgb, var(--color-content) 10%, transparent);
-    border-radius: 4px;
+    color: var(--color-link);
+    background: color-mix(in srgb, var(--color-link) 8%, var(--color-background));
+    border: 1px solid color-mix(in srgb, var(--color-link) 25%, transparent);
+    border-radius: 0;
   }
 
   pre {
@@ -103,15 +119,22 @@
     margin: 1.4rem 0;
     overflow-x: auto;
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-panel);
+    border: 1px solid color-mix(in srgb, var(--color-link) 30%, transparent);
+    border-left: 3px solid var(--color-link);
+    border-radius: 0;
+    clip-path: var(--clip-notch);
 
     code { background: none; border: 0; padding: 0; font-size: inherit; color: var(--color-content); }
   }
 
   table { border-collapse: collapse; width: 100%; margin: 1.4rem 0; }
   th, td { border: 1px solid var(--color-border); padding: 0.4rem 0.7rem; text-align: left; }
-  thead th { color: var(--color-content); }
+  thead th {
+    color: var(--color-primary); font-family: var(--font-mono); text-transform: uppercase;
+    letter-spacing: 0.06em; font-size: 0.9em;
+    background: color-mix(in srgb, var(--color-primary) 8%, var(--color-background));
+    border-bottom: 1px solid var(--color-primary);
+  }
   tbody tr:nth-child(even) { background: var(--color-surface); }
 
   img { max-width: 100%; height: auto; }
@@ -120,5 +143,5 @@
   figcaption { color: var(--color-inactive); font-size: 0.9em; margin-top: 0.4rem; text-align: center; }
 
   ::placeholder { color: color-mix(in srgb, var(--color-inactive) 80%, transparent); }
-  ::selection { background: color-mix(in srgb, var(--color-primary) 35%, transparent); }
+  ::selection { background: var(--color-primary); color: var(--color-background); text-shadow: none; }
 }

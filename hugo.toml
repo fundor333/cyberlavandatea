@@ -89,5 +89,6 @@
   #   post = "fa-solid fa-newspaper"
 
   [params.fonts]
-    display = 'Audiowide'
-    body = 'Rajdhani:wght@400;500;600;700'
+    display = 'Orbitron:wght@500;700;800'
+    body = 'Chakra Petch:wght@400;500;600;700'
+    mono = 'Share Tech Mono'
