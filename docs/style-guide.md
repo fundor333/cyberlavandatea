@@ -7,7 +7,7 @@ single source of truth for the values below is
 [`assets/scss/_tokens.scss`](../assets/scss/_tokens.scss); this guide explains
 *why* those values are what they are.
 
-The aesthetic is **cybercore**: a violet-black void, a neon grid, magenta and
+The aesthetic is **cybercore**: a violet-black void, a neon grid, lavender and
 cyan light, CRT scanlines, terminal prompts and hard, notched corners. It
 should feel like a late-night terminal session, not a sci-fi movie poster —
 the effects are atmospheric and never get between the reader and the text.
@@ -19,7 +19,7 @@ the effects are atmospheric and never get between the reader and the text.
   `color-scheme: dark` is set on `:root` so native form controls, scrollbars
   and the browser UI stay dark too.
 - **Two neons, nothing else.** The chrome uses exactly two hues — one accent
-  (magenta) and one signal color (cyan) — plus a lavender for visited links
+  (lavender) and one signal color (cyan) — plus a periwinkle for visited links
   and violet-tinted neutrals. Every other visible color (surfaces, borders,
   glows, gradients) is *derived* from those tokens with `color-mix()`, never
   a new literal.
@@ -40,16 +40,16 @@ the effects are atmospheric and never get between the reader and the text.
 
 | Role | Token | Hex | Used for |
 |---|---|---|---|
-| Primary | `--color-primary` | `#FF2BD6` | magenta — accent/brand, `:hover`/`:focus`, active nav, focus ring, prompts (`>`), list markers, keywords in code |
+| Primary | `--color-primary` | `#C084FF` | lavender — accent/brand, `:hover`/`:focus`, active nav, focus ring, prompts (`>`), list markers, keywords in code |
 | Content | `--color-content` | `#ECE8FF` | body text, headings, `strong` |
 | Background | `--color-background` | `#0A0612` | `body`, navbar, footer — violet-black void |
 | Link | `--color-link` | `#00F0FF` | cyan — unvisited links, inline code, tags, strings in code, added-diff lines |
-| Visited | `--color-visited` | `#B48CFF` | lavender — `a:visited`, the signature line (the "Lavanda" in the name) |
+| Visited | `--color-visited` | `#8FA8E8` | periwinkle — `a:visited`, the signature line |
 | Inactive | `--color-inactive` | `#8E87AD` | meta text, dates, placeholders, code comments |
 
-Magenta and cyan sit opposite each other on the hue wheel, so "this is
+Lavender and cyan sit opposite each other on the hue wheel, so "this is
 interactive/brand" and "this is a link/string" never blur together. The
-neon-line gradient (`--neon-line`, magenta → lavender → cyan) is the only
+neon-line gradient (`--neon-line`, lavender → periwinkle → cyan) is the only
 place all three meet, and it is used purely as a divider.
 
 ### 2.2 Derived surfaces
@@ -68,10 +68,10 @@ so they stay in proportion if either token is retuned.
 | Token | Hex | Derived from | Used for |
 |---|---|---|---|
 | `--color-code-fn` | `#9FF8FF` | light tint of Link | function/class names |
-| `--color-code-num` | `#FF8AE8` | light tint of Primary | numbers, constants |
+| `--color-code-num` | `#E0C8FF` | light tint of Primary | numbers, constants |
 | `--color-code-err` | `#FF4D6D` | standalone | errors, removed-diff lines |
 
-Keywords additionally get a faint magenta glow.
+Keywords additionally get a faint lavender glow.
 
 ### 2.4 Glow
 
@@ -89,11 +89,11 @@ Every text pairing clears WCAG AA (4.5:1) for normal text:
 |---|---|---|
 | Content on Background | ~16.8:1 | AAA |
 | Link on Background | ~14.2:1 | AAA |
-| Visited on Background | ~7.8:1 | AAA |
-| Primary on Background | ~6.3:1 | AA |
-| Background on Primary (buttons, selection) | ~6.3:1 | AA |
+| Visited on Background | ~8.5:1 | AAA |
+| Primary on Background | ~7.6:1 | AAA |
+| Background on Primary (buttons, selection) | ~7.6:1 | AAA |
 | Inactive on Background | ~5.9:1 | AA |
-| Primary / Inactive on Surface | ~5.4 / 5.2:1 | AA |
+| Primary / Inactive on Surface | ~6.6 / 5.2:1 | AA |
 
 Scanlines darken the page by a few percent at most; ratios above are
 measured without them.
@@ -134,18 +134,18 @@ All three are loaded from Google Fonts by default via `params.fonts.display`,
   edge. Items are mono uppercase; the active one is `[bracketed]` in
   Primary with a glow. Collapses to a checkbox-driven menu below 640px.
 - **List headings** (`.post-list-heading`, `.post-year`): shell prompts —
-  `> RECENT POSTS_` in cyan mono, with a blinking magenta cursor.
-- **Post items**: on hover, a magenta left bar and a fading magenta wash.
+  `> RECENT POSTS_` in cyan mono, with a blinking lavender cursor.
+- **Post items**: on hover, a lavender left bar and a fading lavender wash.
 - **Headings in prose**: `h1` has a permanent chromatic-aberration shadow
   and glitches once on load and on hover; `h2` is prefixed with `> ` and
-  underlined by a magenta→cyan segment; `h3` is neon Primary; `h4` is a
+  underlined by a lavender→cyan segment; `h3` is neon Primary; `h4` is a
   `// ` mono label.
 - **Code**: inline code is cyan on a cyan-tinted chip; `pre` sits on Surface
   with a cyan left edge and a notched corner.
-- **Blockquote**: notched panel, magenta left edge, magenta wash fading
+- **Blockquote**: notched panel, lavender left edge, lavender wash fading
   right.
 - **Tables**: header row in mono uppercase Primary.
-- **Tags**: cyan mono chips (`#tag`), filled magenta on hover.
+- **Tags**: cyan mono chips (`#tag`), filled lavender on hover.
 - **Buttons** (`.btn`): filled Primary, mono uppercase, notched; hover swaps
   to cyan.
 - **Lists**: `▸` and zero-padded `01` markers in mono Primary; footnote refs

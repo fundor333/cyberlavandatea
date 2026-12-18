@@ -1,7 +1,7 @@
 # CyberLavandaTea
 
 A **dark-only, cybercore Hugo theme** for dev / code blogs.
-**Tailwind CSS v4**, a **6-role neon palette** (one magenta, one cyan), an
+**Tailwind CSS v4**, a **6-role neon palette** (one lavender, one cyan), an
 **IndieWeb / POSSE** stack, multiple feeds, client-side search.
 
 - Dark only, by design — there is no light toggle. `assets/js/theme.js` locks
@@ -146,21 +146,21 @@ Defined once in [`assets/scss/_tokens.scss`](assets/scss/_tokens.scss) inside th
 
 | Role | Tailwind token | Hex | Use |
 |---|---|---|---|
-| Primary *(magenta)* | `--color-primary` | `#FF2BD6` | accent, `:hover`/`:focus`, active nav, focus ring, `blockquote` border, keyword |
+| Primary *(lavender)* | `--color-primary` | `#C084FF` | accent, `:hover`/`:focus`, active nav, focus ring, `blockquote` border, keyword |
 | Content | `--color-content` | `#ECE8FF` | body text, headings, `strong`, code text |
 | Links *(cyan)* | `--color-link` | `#00F0FF` | unvisited links, strings, added diff |
-| Visited *(lavender)* | `--color-visited` | `#B48CFF` | `a:visited` |
+| Visited *(periwinkle)* | `--color-visited` | `#8FA8E8` | `a:visited` |
 | Background | `--color-background` | `#0A0612` | `body`, navbar, footer |
 | Inactive | `--color-inactive` | `#8E87AD` | meta, dates, borders, placeholders, comments |
 | *(derived)* Surface | `--color-surface` | `#1C1825` | `code`/`pre`/`.toc`/`blockquote`/`tr:nth-child(even)` |
 | *(derived)* Border | `--color-border` | `#2A2633` | `hr`, separators, borders |
 
-Chroma syntax highlighting stays within magenta + cyan plus two tints
-(`--color-code-fn` `#9FF8FF`, `--color-code-num` `#FF8AE8`) plus one optional red
+Chroma syntax highlighting stays within lavender + cyan plus two tints
+(`--color-code-fn` `#9FF8FF`, `--color-code-num` `#E0C8FF`) plus one optional red
 for errors (`--color-code-err` `#FF4D6D`), inside `<pre>` only.
 
 **Cybercore FX** live in [`assets/scss/_cybercore.scss`](assets/scss/_cybercore.scss):
-a neon grid with a magenta/cyan horizon glow behind the page, CRT scanlines and
+a neon grid with a lavender/cyan horizon glow behind the page, CRT scanlines and
 a vignette over it, a chromatic-aberration glitch on page titles, blinking
 terminal cursors on list headings, and notched (clipped) corners on panels,
 tags and buttons. All of it is decorative (`pointer-events: none`) and is
@@ -207,7 +207,7 @@ free CDN, or `disable`), **KaTeX** (only when `math` is set), **Google Fonts**
 | Content-type icons ("category") with Font Awesome (Kit or free CDN), `params.postIcons` override | `_partials/fontawesome.html`, `_partials/type-icon.html`, `_partials/postCard.html` |
 | **LGBTQ+ corner** (pride.codes, top-right), opt-in `params.prideCorner` (default `false`) | `_partials/pride-corner.html` |
 | Small-web extras: **88×31** badges (folder + JSON, shuffled), **webring** (`webring.html`: icon / prev-next / web component), **"reference this post"** box (configurable preferred name / pronouns / "learn more" link + copy-URL), a collapsible panel styled like the TOC/series menu, "written by a human", **backlinks** (`findRE`), **related** ("See Also") | `_partials/88x31.html`, `_partials/webring.html`, `_partials/cite.html`, `_partials/inbound-links.html`, `_partials/comments.html`, `footer.html` |
-| Palette / theming: 6 roles + surfaces derived by opacity, Chroma within magenta/cyan | `assets/css/main.css` |
+| Palette / theming: 6 roles + surfaces derived by opacity, Chroma within lavender/cyan | `assets/css/main.css` |
 
 KaTeX (conditional, `_partials/helpers/katex.html`) and Google Analytics
 (`hugo.IsProduction` + `site.GoogleAnalytics`) are wired up too.

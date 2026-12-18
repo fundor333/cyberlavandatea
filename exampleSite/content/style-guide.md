@@ -28,7 +28,7 @@ table of contents above.
 
 ### This is a heading level three
 
-Drops to the body face, bold, in neon Primary magenta: a sub-section title that
+Drops to the body face, bold, in neon Primary lavender: a sub-section title that
 stands out from the paragraph without competing with the h2 above it.
 
 #### This is a heading level four
@@ -66,9 +66,9 @@ matters here:
 ## Links
 
 An unvisited link is Link-cyan, like the one to [Hugo](https://gohugo.io/)
-above. This link back to [the Lists section](#lists) turns Visited-lavender
+above. This link back to [the Lists section](#lists) turns Visited-periwinkle
 once you've clicked it. On `:hover` or `:focus` any link switches to
-Primary magenta with a glow, with a focus ring for keyboard navigation.
+Primary lavender with a glow, with a focus ring for keyboard navigation.
 
 ## Images
 

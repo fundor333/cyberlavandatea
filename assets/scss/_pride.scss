@@ -1,7 +1,9 @@
 // ---------------------------------------------------------------------------
 // 8. LGBTQ+ corner (pride.codes) — opt-in via params.prideCorner
 // ---------------------------------------------------------------------------
-.pridecodes-code-corner { position: fixed; top: 0; right: 0; z-index: 9999; line-height: 0; }
+/* Max z-index: above the sticky navbar and the cybercore scanline/vignette
+   overlays (z-index 2147483000), so the flag is never dimmed or covered. */
+.pridecodes-code-corner { position: fixed; top: 0; right: 0; z-index: 2147483647; line-height: 0; }
 
 #pridecodes-code-corner-svg {
   width: 96px; height: auto; animation: pride-enter 1.6s ease both; transition: transform 0.2s ease-in-out;

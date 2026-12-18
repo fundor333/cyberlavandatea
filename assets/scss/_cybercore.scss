@@ -9,7 +9,7 @@
 body {
   background-color: var(--color-background);
   background-image:
-    /* horizon glow: magenta from the top, cyan from the bottom */
+    /* horizon glow: lavender from the top, cyan from the bottom */
     radial-gradient(ellipse 80% 45% at 50% -10%, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 70%),
     radial-gradient(ellipse 70% 40% at 50% 110%, color-mix(in srgb, var(--color-link) 12%, transparent), transparent 70%),
     /* the grid */

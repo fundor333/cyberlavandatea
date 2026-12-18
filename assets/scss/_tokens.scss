@@ -4,12 +4,12 @@
 //    file; libsass passes the unknown at-rule through untouched.
 // ---------------------------------------------------------------------------
 @theme {
-  /* --- the 6 roles (cybercore: neon magenta + neon cyan on void) --- */
-  --color-primary: #ff2bd6;      /* magenta — accent/brand, hover, focus, keyword */
+  /* --- the 6 roles (cybercore: neon lavender + neon cyan on void) --- */
+  --color-primary: #c084ff;      /* lavender — accent/brand, hover, focus, keyword */
   --color-content: #ece8ff;      /* body text, headings, strong, code text        */
   --color-background: #0a0612;   /* body, navbar, footer — violet-black void      */
   --color-link: #00f0ff;         /* cyan   — unvisited links, strings             */
-  --color-visited: #b48cff;      /* lavender — visited links                      */
+  --color-visited: #8fa8e8;      /* periwinkle — visited links                    */
   --color-inactive: #8e87ad;     /* meta, dates, borders, placeholders, comments  */
 
   /* --- derived surfaces (Content over Background, opaque) --- */
@@ -17,9 +17,9 @@
   --color-border: #2a2633;       /* Content @ 14% — hr, separators, borders       */
   --color-surface-2: #25212e;    /* Content @ 12% — surface hover                 */
 
-  /* --- syntax tints (stay within magenta/cyan) --- */
+  /* --- syntax tints (stay within lavender/cyan) --- */
   --color-code-fn: #9ff8ff;      /* functions/classes — light tint of Link        */
-  --color-code-num: #ff8ae8;     /* numbers/constants — light tint of Primary     */
+  --color-code-num: #e0c8ff;     /* numbers/constants — light tint of Primary     */
   --color-code-err: #ff4d6d;     /* errors/removed diff — the only extra, pre only*/
 
   /* --- type --- */

@@ -1,10 +1,10 @@
 # CyberLavandaTea palette — reference (the source of truth is assets/scss/_tokens.scss @theme).
-# Dark-only cybercore: 6 roles + one magenta + one cyan. Contrast ratios are against Background #0A0612.
+# Dark-only cybercore: 6 roles + one lavender + one cyan. Contrast ratios are against Background #0A0612.
 roles:
-  primary:    { hex: "#FF2BD6", role: "magenta — accent, hover, focus, keyword",     contrast: "6.3:1 (AA)" }
+  primary:    { hex: "#C084FF", role: "lavender — accent, hover, focus, keyword",    contrast: "7.6:1 (AAA)" }
   content:    { hex: "#ECE8FF", role: "text, headings, strong, code text",           contrast: "16.8:1 (AAA)" }
   link:       { hex: "#00F0FF", role: "cyan — unvisited links, strings",             contrast: "14.2:1 (AAA)" }
-  visited:    { hex: "#B48CFF", role: "lavender — visited links",                    contrast: "7.8:1 (AAA)" }
+  visited:    { hex: "#8FA8E8", role: "periwinkle — visited links",                  contrast: "8.5:1 (AAA)" }
   background: { hex: "#0A0612", role: "body, navbar, footer — violet-black void" }
   inactive:   { hex: "#8E87AD", role: "meta, dates, borders, placeholders, comments", contrast: "5.9:1 (AA)" }
 derived:
@@ -12,7 +12,7 @@ derived:
   border:   "#2A2633"  # Content @ 14% over Background — hr, separators
 syntax:
   fn:  "#9FF8FF"  # light tint of link
-  num: "#FF8AE8"  # light tint of primary
+  num: "#E0C8FF"  # light tint of primary
   err: "#FF4D6D"  # red, the only extra hue, inside <pre> only
 fonts:
   display: "Orbitron"         # headings (uppercase), author name
