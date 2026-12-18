@@ -3,6 +3,12 @@
 All notable changes to this theme are documented here.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [3.0.3] - 2026-12-18
+
+### Hotfix
+
+- Move bundled JS from assets/js/vendor to assets/js/lib
+
 ## [3.0.2] - 2026-12-18
 
 ### Hotfix
