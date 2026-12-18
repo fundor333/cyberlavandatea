@@ -7,8 +7,8 @@
 </template>
 <div class="search-results"></div>
 
-{{/* Lunr — vendored in the theme (assets/js/vendor/lunr.min.js). */}}
-{{ with resources.Get "js/vendor/lunr.min.js" }}
+{{/* Lunr — vendored in the theme (assets/js/lib/lunr.min.js). */}}
+{{ with resources.Get "js/lib/lunr.min.js" }}
   {{ if hugo.IsProduction }}
     {{ with . | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
   {{ else }}

@@ -17,7 +17,7 @@
       <a href="https://{{ $host }}/@{{ $user }}/{{ $id }}">{{ T "comments.original_post" }}</a>.</p></noscript>
   </div>
 
-  {{- with resources.Get "js/vendor/purify.min.js" -}}
+  {{- with resources.Get "js/lib/purify.min.js" -}}
   {{- $p := cond hugo.IsProduction (. | fingerprint) . -}}
   <script src="{{ $p.RelPermalink }}"{{ if hugo.IsProduction }} integrity="{{ $p.Data.Integrity }}"{{ end }} defer></script>
   {{- end }}

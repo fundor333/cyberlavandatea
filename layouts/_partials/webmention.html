@@ -20,7 +20,7 @@
 {{- end -}}
 {{- $src := .script -}}
 {{- if not $src -}}
-  {{- with resources.Get "js/vendor/webmention.min.js" -}}
+  {{- with resources.Get "js/lib/webmention.min.js" -}}
     {{- $src = (cond hugo.IsProduction (. | fingerprint) .).RelPermalink -}}
   {{- else -}}
     {{- $src = "https://webmention.io/js/webmention.min.js" -}}

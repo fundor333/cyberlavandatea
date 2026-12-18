@@ -174,9 +174,13 @@ Fonts are loaded from Google Fonts in `_partials/head.html` from `params.fonts`
 
 ## Runtime dependencies
 
-**Vendored in the theme** (`assets/js/vendor/`, served locally, fingerprinted —
+**Vendored in the theme** (`assets/js/lib/`, served locally, fingerprinted —
 see `LICENSES.md` there): **Lunr** (search), **DOMPurify** (Mastodon comments),
 **webmention.js** (the webmention.io client).
+
+> The folder must not be named `vendor/`: Go module zips (how Hugo Modules
+> are fetched) drop every `vendor` directory, so those files would be missing
+> from the published module.
 
 **External, and optional:** **Font Awesome** (content-type icons — a Kit or the
 free CDN, or `disable`), **KaTeX** (only when `math` is set), **Google Fonts**
@@ -369,7 +373,7 @@ themes/cyberlavandatea/
 │   ├── css/main.css       Tailwind v4 + @theme (palette) + base + .chroma
 │   │   safelist.txt
 │   └── js/                theme.js · main.js · goToTop.js · search.js
-│       vendor/            lunr · DOMPurify · webmention.js (+ LICENSES.md)
+│       lib/               lunr · DOMPurify · webmention.js (+ LICENSES.md)
 ├── data/cyberlavandatea/palette.yaml   palette reference
 ├── i18n/                  en.yaml · it.yaml
 ├── exampleSite/           minimal demo (its own hugo.toml + go.mod)
